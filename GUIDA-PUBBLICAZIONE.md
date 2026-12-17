@@ -4,7 +4,8 @@ Il sito è statico: `npm run build` crea la cartella `dist/`, che va solo messa 
 Le **email @mvca.ch restano su Infomaniak**. In nessun passaggio si toccano le caselle,
 ma bisogna fare attenzione ai record DNS delle email (MX, SPF, DKIM): vedi sotto.
 
-Ci sono due strade. Scegline **una**.
+Ci sono due strade. **Quella scelta è la B, GitHub Pages**: i DNS restano su Infomaniak
+e le email non si toccano. La strada A resta descritta come alternativa.
 
 | | A · Cloudflare Pages | B · GitHub Pages |
 |---|---|---|
@@ -80,8 +81,9 @@ Da qui in poi ogni modifica salvata su GitHub (branch `main`) viene pubblicata d
 
 ### B1. Mettere online il sito (si può fare subito)
 1. Il repository deve essere **pubblico**.
-2. Serve il file `.github/workflows/deploy.yml`, che compila e pubblica il sito a ogni
-   modifica di `main`. Non è ancora nel repository: si aggiunge se si sceglie questa strada.
+2. Il file `.github/workflows/deploy.yml` compila e pubblica il sito a ogni modifica
+   di `main` (si può anche lanciare a mano da *Actions* → *Pubblica su GitHub Pages* →
+   *Run workflow*).
 3. GitHub → repository → *Settings* → *Pages* → *Source*: **GitHub Actions**.
 4. Dopo il primo deploy il sito è su `https://<utente>.github.io/<repository>/`.
    Questo indirizzo provvisorio mostra le pagine senza grafica, perché il sito è fatto per
