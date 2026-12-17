@@ -1,0 +1,61 @@
+---
+import AppRouter from '@/components/Router';
+import { allRoutes, pageMeta, routeMap, locales } from '@/lib/locale';
+import '@fontsource/cormorant-garamond/400.css';
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/montserrat/400.css';
+import '@fontsource/montserrat/500.css';
+import '@fontsource/montserrat/600.css';
+import '@/styles/global.css';
+
+export function getStaticPaths() {
+  return allRoutes().map(({ path, locale, key }) => ({
+    params: { slug: path === '/' ? undefined : path.replace(/^\/|\/$/g, '') },
+    props: { path, locale, key },
+  }));
+}
+
+const { path, locale, key } = Astro.props;
+const site = 'https://mvca.ch';
+const meta = pageMeta[locale];
+const title = meta.titles[key];
+const ogLocale = { it: 'it_CH', de: 'de_CH', fr: 'fr_CH', en: 'en_GB' }[locale];
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#252e3d" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <title>{title}</title>
+    <meta name="description" content={meta.description} />
+    <link rel="canonical" href={`${site}${path}`} />
+    {locales.map(l => <link rel="alternate" hreflang={l} href={`${site}${routeMap[l][key]}`} />)}
+    <link rel="alternate" hreflang="x-default" href={`${site}${routeMap.it[key]}`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MV Consulenze" />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={meta.description} />
+    <meta property="og:url" content={`${site}${path}`} />
+    <meta property="og:image" content={`${site}/hero-lugano-poster.jpg`} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'InsuranceAgency',
+      name: 'MV Consulenze Assicurative Sagl',
+      url: site,
+      logo: `${site}/mv-consulenze-logo.png`,
+      telephone: '+41 91 940 29 29',
+      email: 'cvitali@mvca.ch',
+      address: { '@type': 'PostalAddress', streetAddress: 'Via La Stampa 25', postalCode: '6965', addressLocality: 'Cadro, Lugano', addressCountry: 'CH' },
+    })} />
+  </head>
+  <body>
+    <div id="root">
+      <AppRouter client:load path={path} />
+    </div>
+  </body>
+</html>

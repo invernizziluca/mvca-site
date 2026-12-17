@@ -1,0 +1,9 @@
+# Cloudflare Pages redirects (old addresses of the previous Wix site)
+/finanziamenti      /crediti-ipotecari/   301
+/ipoteche           /crediti-ipotecari/   301
+/storia             /about-us/            301
+/chi-siamo          /about-us/            301
+/servizi-privati    /servizi/?tipo=privati 301
+/servizi-aziende    /servizi/?tipo=aziende 301
+/documenti          /                     301
+/sinistri           /contatti/            301

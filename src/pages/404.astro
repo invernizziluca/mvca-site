@@ -1,0 +1,26 @@
+---
+// Unknown or old addresses: the client router redirects them
+// (e.g. /finanziamenti -> /crediti-ipotecari/, anything else -> home).
+import AppRouter from '@/components/Router';
+import '@fontsource/cormorant-garamond/400.css';
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/montserrat/400.css';
+import '@fontsource/montserrat/500.css';
+import '@fontsource/montserrat/600.css';
+import '@/styles/global.css';
+---
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>MV Consulenze</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+  </head>
+  <body>
+    <div id="root">
+      <AppRouter client:only="react" />
+    </div>
+  </body>
+</html>
