@@ -10,6 +10,7 @@ import Reveal from '@/components/Reveal';
 import AnimatedCounter from '@/components/AnimatedCounter';
 import ParallaxMedia from '@/components/ParallaxMedia';
 import { partners } from '@/lib/siteContent';
+import { withBase } from '@/lib/base';
 import { localizedPath, localeCopy, useLocale } from '@/lib/locale';
 
 const philosophyIcons = [ShieldCheck, Users, CheckCircle2, Building2, Landmark, ArrowRight];
@@ -33,7 +34,7 @@ export default function HomePage() {
         <section ref={heroRef} className="lmp-home-hero">
           <motion.img
             className="lmp-home-video"
-            src="/hero-home-evening.jpg"
+            src={withBase('/hero-home-evening.jpg')}
             alt={c.home.heroAlt}
             initial={reduce ? false : { scale: 1.09, opacity: .3 }}
             animate={reduce ? undefined : { scale: 1.02, opacity: 1 }}

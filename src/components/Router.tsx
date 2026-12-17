@@ -13,6 +13,7 @@ import LegalInfoPage from '@/components/pages/LegalInfoPage';
 import ClientInfoPage from '@/components/pages/ClientInfoPage';
 import LanguageSync from '@/components/LanguageSync';
 import { allRoutes, type RouteKey } from '@/lib/locale';
+import { BASE } from '@/lib/base';
 
 const pages: Record<RouteKey, ComponentType> = {
   home: HomePage,
@@ -75,7 +76,7 @@ function AppRoutes() {
  */
 export default function AppRouter({ path = "/" }: { path?: string }) {
   if (import.meta.env.SSR) {
-    return <StaticRouter location={path}><AppRoutes /></StaticRouter>;
+    return <StaticRouter basename={BASE || undefined} location={`${BASE}${path}`}><AppRoutes /></StaticRouter>;
   }
-  return <BrowserRouter><AppRoutes /></BrowserRouter>;
+  return <BrowserRouter basename={BASE || undefined}><AppRoutes /></BrowserRouter>;
 }

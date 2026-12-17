@@ -85,23 +85,29 @@ Da qui in poi ogni modifica salvata su GitHub (branch `main`) viene pubblicata d
    di `main` (si può anche lanciare a mano da *Actions* → *Pubblica su GitHub Pages* →
    *Run workflow*).
 3. GitHub → repository → *Settings* → *Pages* → *Source*: **GitHub Actions**.
-4. Dopo il primo deploy il sito è su `https://<utente>.github.io/<repository>/`.
-   Questo indirizzo provvisorio mostra le pagine senza grafica, perché il sito è fatto per
-   stare alla radice di un dominio. È normale: con mvca.ch collegato tutto funziona.
+4. Dopo ogni pubblicazione il sito è visibile all'indirizzo provvisorio
+   <https://invernizziluca.github.io/mvca-site/>, utile per mostrarlo prima del cambio DNS.
+   Questo indirizzo non viene indicizzato da Google (`noindex`).
 
 ### B2. Collegare mvca.ch (con la tua amica)
-1. GitHub → *Settings* → *Pages* → **Custom domain**: `mvca.ch` → *Save*.
-2. In Infomaniak → zona DNS di `mvca.ch`:
+1. In Infomaniak → zona DNS di `mvca.ch`:
    - cancellare i vecchi record `A`/`AAAA`/`CNAME` del sito Wix per `mvca.ch` e `www`;
    - aggiungere 4 record **A** per `mvca.ch` (campo nome vuoto o `@`):
      `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
    - (facoltativo) 4 record **AAAA**: `2606:50c0:8000::153`, `2606:50c0:8001::153`,
      `2606:50c0:8002::153`, `2606:50c0:8003::153`
-   - aggiungere un record **CNAME** `www` → `<utente-github>.github.io`
+   - aggiungere un record **CNAME** `www` → `invernizziluca.github.io`
    - **non toccare** MX, TXT e gli altri record delle email.
-3. Quando GitHub mostra il dominio come verificato, attivare **Enforce HTTPS**.
-   GitHub reindirizza da solo `www.mvca.ch` → `mvca.ch`.
-4. Verificare il sito e l'invio/ricezione di un'email @mvca.ch.
+2. GitHub → *Settings* → *Pages* → **Custom domain**: `mvca.ch` → *Save*.
+   GitHub controlla i DNS; può volerci da qualche minuto a qualche ora.
+3. **Rilanciare la pubblicazione**: *Actions* → *Pubblica su GitHub Pages* →
+   *Run workflow*. È indispensabile: così il sito viene ricompilato per stare alla radice
+   di `mvca.ch` invece che nella sottocartella `/mvca-site/`. Finché non lo si fa, su
+   mvca.ch le pagine appaiono senza grafica.
+4. Quando GitHub mostra il dominio come verificato, attivare **Enforce HTTPS**.
+   GitHub reindirizza da solo `www.mvca.ch` → `mvca.ch` e l'indirizzo provvisorio
+   github.io → `mvca.ch`.
+5. Verificare il sito e l'invio/ricezione di un'email @mvca.ch.
 
 ---
 
