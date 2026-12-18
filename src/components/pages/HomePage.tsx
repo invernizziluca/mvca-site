@@ -11,6 +11,7 @@ import AnimatedCounter from '@/components/AnimatedCounter';
 import ParallaxMedia from '@/components/ParallaxMedia';
 import { partners } from '@/lib/siteContent';
 import { withBase } from '@/lib/base';
+import { srcSetWithBase } from '@/components/ui/image';
 import { localizedPath, localeCopy, useLocale } from '@/lib/locale';
 
 const philosophyIcons = [ShieldCheck, Users, CheckCircle2, Building2, Landmark, ArrowRight];
@@ -32,45 +33,30 @@ export default function HomePage() {
       <Header />
       <main>
         <section ref={heroRef} className="lmp-home-hero">
+          {/* Entrance zoom is pure CSS (mv-hero-zoom): the photo shows as soon as it arrives, before JavaScript. */}
           <motion.img
-            className="lmp-home-video"
-            src={withBase('/hero-home-evening.jpg')}
+            className="lmp-home-video mv-hero-zoom"
+            src={withBase('/images/hero-home-1600.webp')}
+            srcSet={srcSetWithBase('/images/hero-home-640.webp 640w, /images/hero-home-1024.webp 1024w, /images/hero-home-1600.webp 1600w')}
+            sizes="100vw"
             alt={c.home.heroAlt}
-            initial={reduce ? false : { scale: 1.09, opacity: .3 }}
-            animate={reduce ? undefined : { scale: 1.02, opacity: 1 }}
-            transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] }}
+            decoding="async"
+            {...{ fetchpriority: 'high' }}
             style={reduce ? undefined : { y: heroY, scale: heroScale, opacity: heroOpacity }}
           />
           <div className="lmp-home-overlay" />
           <motion.div className="lmp-container lmp-home-hero-content relative" style={reduce ? undefined : { y: heroCopyY }}>
-            <motion.div
-              className="lmp-home-title-block"
-              initial={reduce ? false : { opacity: 0, y: 54 }}
-              animate={reduce ? undefined : { opacity: 1, y: 0 }}
-              transition={{ duration: 1.12, delay: .2, ease: [0.16, 1, 0.3, 1] }}
-            >
-
-            </motion.div>
-            <motion.div
-              className="lmp-home-company-title"
-              initial={reduce ? false : { opacity: 0, y: 32 }}
-              animate={reduce ? undefined : { opacity: 1, y: 0 }}
-              transition={{ duration: 1.12, delay: .4, ease: [0.16, 1, 0.3, 1] }}
-            >
+            <div className="lmp-home-title-block" />
+            <div className="lmp-home-company-title mv-rise" style={{ animationDelay: '.4s' }}>
               <h1>MV Consulenze<br />Assicurative</h1>
-            </motion.div>
-            <motion.div
-              className="lmp-home-company-meta"
-              initial={reduce ? false : { opacity: 0, y: 32 }}
-              animate={reduce ? undefined : { opacity: 1, y: 0 }}
-              transition={{ duration: 1.12, delay: .4, ease: [0.16, 1, 0.3, 1] }}
-            >
+            </div>
+            <div className="lmp-home-company-meta mv-rise" style={{ animationDelay: '.4s' }}>
               <p>
                 {c.home.heroMeta[0]}<br />
                 {c.home.heroMeta[1]}<br />
                 {c.home.heroMeta[2]}
               </p>
-            </motion.div>
+            </div>
           </motion.div>
         </section>
 
@@ -84,7 +70,7 @@ export default function HomePage() {
           <div className="lmp-container lmp-intro-grid">
             <Reveal>
               <ParallaxMedia className="lmp-image-panel-wrap" amount={58}>
-                <Image src="/images/home-intro.webp" alt={c.home.introAlt} className="w-full h-full object-cover rounded-lg" />
+                <Image src="/images/home-intro-1200.webp" srcSet="/images/home-intro-640.webp 640w, /images/home-intro-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 45vw" alt={c.home.introAlt} className="w-full h-full object-cover rounded-lg" />
               </ParallaxMedia>
             </Reveal>
             <Reveal delay={120} className="lmp-intro-copy">

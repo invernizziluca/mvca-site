@@ -24,10 +24,10 @@ export default function ContattiPage() {
           <div className="lmp-contact-hero-bg" aria-hidden="true" />
           <div className="lmp-contact-hero-overlay" aria-hidden="true" />
           <div className="lmp-container lmp-contact-hero-content">
-            <Reveal className="lmp-contact-hero-title-wrap">
+            <div className="lmp-contact-hero-title-wrap mv-rise">
               <p className="lmp-eyebrow lmp-eyebrow-light">{c.contacts.eyebrow}</p>
               <h1 className="lmp-contact-company">{c.nav.contacts}</h1>
-            </Reveal>
+            </div>
           </div>
         </section>
 

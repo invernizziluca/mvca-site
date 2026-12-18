@@ -68,7 +68,7 @@ export default function StoriaPage() {
               <Link to={localizedPath(locale,'contacts')} className="lmp-founder-link">{c.about.contact} <ArrowRight className="w-4 h-4" /></Link>
             </Reveal>
             <Reveal delay={90} className="lmp-founder-media">
-              <ParallaxMedia className="lmp-founder-image-wrap" amount={28}><Image src="/christian-vitali.webp" alt="Christian Vitali" className="lmp-founder-image" /></ParallaxMedia>
+              <ParallaxMedia className="lmp-founder-image-wrap" amount={28}><Image src="/images/christian-vitali-1400.webp" srcSet="/images/christian-vitali-700.webp 700w, /images/christian-vitali-1400.webp 1400w" sizes="(max-width: 1100px) 100vw, 50vw" alt="Christian Vitali" className="lmp-founder-image" /></ParallaxMedia>
             </Reveal>
           </div>
         </section>

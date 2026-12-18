@@ -2,29 +2,29 @@ import type { PartnerItem } from '@/lib/siteContent';
 import { Image } from '@/components/ui/image';
 
 const coloredLogos = [
-  { name: 'Helsana', url: '/partners/marquee/helsana.png' },
+  { name: 'Helsana', url: '/partners/marquee/helsana.webp' },
   { name: 'Generali', url: '/partners/marquee/generali.webp' },
-  { name: 'La Mobiliare', url: '/partners/marquee/la-mobiliare.png' },
-  { name: 'Groupe Mutuel', url: '/partners/marquee/groupe-mutuel.png' },
-  { name: 'CSS', url: '/partners/marquee/css.png' },
+  { name: 'La Mobiliare', url: '/partners/marquee/la-mobiliare.webp' },
+  { name: 'Groupe Mutuel', url: '/partners/marquee/groupe-mutuel.webp' },
+  { name: 'CSS', url: '/partners/marquee/css.webp' },
   { name: 'Atradius', url: '/partners/marquee/atradius.webp' },
-  { name: 'Zurich', url: '/partners/marquee/zurich.png' },
-  { name: 'Concordia', url: '/partners/marquee/concordia.png' },
-  { name: 'PAX', url: '/partners/marquee/pax.png' },
-  { name: 'BancaStato', url: '/partners/marquee/bancastato.png' },
-  { name: 'Liechtenstein Life', url: '/partners/marquee/liechtenstein-life.png' },
+  { name: 'Zurich', url: '/partners/marquee/zurich.webp' },
+  { name: 'Concordia', url: '/partners/marquee/concordia.webp' },
+  { name: 'PAX', url: '/partners/marquee/pax.webp' },
+  { name: 'BancaStato', url: '/partners/marquee/bancastato.webp' },
+  { name: 'Liechtenstein Life', url: '/partners/marquee/liechtenstein-life.webp' },
   { name: 'Visana', url: '/partners/marquee/visana.webp' },
-  { name: 'Unipol', url: '/partners/marquee/unipol.png' },
-  { name: 'Euler Hermes', url: '/partners/marquee/euler-hermes.png' },
-  { name: 'Helvetia', url: '/partners/marquee/helvetia.png' },
-  { name: 'SUVA', url: '/partners/marquee/suva.png' },
-  { name: 'Allianz', url: '/partners/marquee/allianz.png' },
-  { name: 'OKK', url: '/partners/marquee/okk.png' },
-  { name: 'Vaudoise', url: '/partners/marquee/vaudoise.png' },
-  { name: 'AXA', url: '/partners/marquee/axa.png' },
-  { name: 'Swiss Life', url: '/partners/marquee/swiss-life.png' },
-  { name: 'HDI', url: '/partners/marquee/hdi.png' },
-  { name: 'Coface', url: '/partners/marquee/coface.png' },
+  { name: 'Unipol', url: '/partners/marquee/unipol.webp' },
+  { name: 'Euler Hermes', url: '/partners/marquee/euler-hermes.webp' },
+  { name: 'Helvetia', url: '/partners/marquee/helvetia.webp' },
+  { name: 'SUVA', url: '/partners/marquee/suva.webp' },
+  { name: 'Allianz', url: '/partners/marquee/allianz.webp' },
+  { name: 'OKK', url: '/partners/marquee/okk.webp' },
+  { name: 'Vaudoise', url: '/partners/marquee/vaudoise.webp' },
+  { name: 'AXA', url: '/partners/marquee/axa.webp' },
+  { name: 'Swiss Life', url: '/partners/marquee/swiss-life.webp' },
+  { name: 'HDI', url: '/partners/marquee/hdi.webp' },
+  { name: 'Coface', url: '/partners/marquee/coface.webp' },
 ];
 
 function PartnerLogo({ logo, duplicate = false }: { logo: { name: string; url: string }; duplicate?: boolean }) {
@@ -33,7 +33,6 @@ function PartnerLogo({ logo, duplicate = false }: { logo: { name: string; url: s
       <Image
         src={logo.url}
         alt={duplicate ? '' : logo.name}
-        loading="eager"
         width={120}
         height={60}
         className="h-16 w-auto object-contain"
